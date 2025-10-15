@@ -1,7 +1,7 @@
 
   # User Greeting
 
-  This is a code bundle for User Greeting. The original project is available at https://www.figma.com/design/cbf2ebaHWkUUrm09NkZSSU/User-Greeting.
+  This is a code bundle for User Greeting. The original project is available at.
 
   ## Running the code
 
