@@ -1,6 +1,10 @@
 import { useState, useEffect } from 'react';
 import { LoadingScreen } from './components/LoadingScreen';
 import { PageTransition } from './components/PageTransition';
+import { PageTransitionAlt } from './components/PageTransitionAlt';
+import { PageTransitionSlide } from './components/PageTransitionSlide';
+import { PageTransitionFade } from './components/PageTransitionFade';
+import { PageTransitionRipple } from './components/PageTransitionRipple';
 import { Navigation } from './components/Navigation';
 import { Hero } from './components/Hero';
 import { Philosophy } from './components/Philosophy';
@@ -18,6 +22,7 @@ import { Contact } from './components/Contact';
 import { Journal } from './components/Journal';
 import { Footer } from './components/Footer';
 import { ThemeSelector } from './components/ThemeSelector';
+import { TransitionType } from './components/TransitionSelector';
 import { FloatingElements } from './components/FloatingElements';
 
 type Page = 'home' | 'stories' | 'story-detail' | 'services' | 'about' | 'journal' | 'contact';
@@ -28,6 +33,7 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState<Page>('home');
   const [nextPage, setNextPage] = useState<Page>('home');
   const [selectedStoryId, setSelectedStoryId] = useState<number | null>(null);
+  const [transitionType, setTransitionType] = useState<TransitionType>('curtain');
 
   useEffect(() => {
     if (!isTransitioning) {
@@ -70,10 +76,17 @@ export default function App() {
       {/* Creative Elements */}
       <FloatingElements />
 
-      <Navigation onNavigate={handleNavigate} currentPage={currentPage} />
+      <Navigation 
+        onNavigate={handleNavigate} 
+        currentPage={currentPage}
+      />
 
       {/* Page Transition Effect */}
-      <PageTransition isTransitioning={isTransitioning} />
+      {transitionType === 'curtain' && <PageTransition isTransitioning={isTransitioning} />}
+      {transitionType === 'iris' && <PageTransitionAlt isTransitioning={isTransitioning} />}
+      {transitionType === 'slide' && <PageTransitionSlide isTransitioning={isTransitioning} />}
+      {transitionType === 'fade' && <PageTransitionFade isTransitioning={isTransitioning} />}
+      {transitionType === 'ripple' && <PageTransitionRipple isTransitioning={isTransitioning} />}
 
       {/* Home Page */}
       {currentPage === 'home' && (

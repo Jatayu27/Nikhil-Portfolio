@@ -40,8 +40,8 @@ export function Philosophy() {
               ease: 'easeOut',
             }}
             className="absolute rounded-full"
+            style={{ backgroundColor: 'var(--accent)' }}
             style={{
-              backgroundColor: 'var(--accent)',
               width: '400px',
               height: '400px',
               left: `${20 + i * 30}%`,

@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { Check, Sparkles } from 'lucide-react';
 
@@ -16,13 +16,14 @@ interface AestheticSelectorProps {
 
 export function AestheticSelector({ options, selected, onToggle }: AestheticSelectorProps) {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+    <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 mb-12">
       {options.map((option, index) => {
         const isSelected = selected.includes(option.id);
         
         return (
           <motion.button
             key={option.id}
+            type="button"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: index * 0.08 }}
@@ -106,8 +107,4 @@ export function AestheticSelector({ options, selected, onToggle }: AestheticSele
       })}
     </div>
   );
-}
-
-function AnimatePresence({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
 }

@@ -74,51 +74,53 @@ export function Navigation({ onNavigate, currentPage }: NavigationProps) {
             </motion.button>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center space-x-1">
-              {navItems.map((item) => (
-                <motion.button
-                  key={item.value}
-                  onClick={() => onNavigate(item.value)}
-                  whileHover={{ y: -2 }}
-                  className="relative px-5 py-2 rounded-full transition-all duration-300"
-                >
-                  {currentPage === item.value && (
-                    <motion.div
-                      layoutId="activePage"
-                      className={`absolute inset-0 rounded-full ${
-                        isScrolled 
-                          ? 'bg-accent/10 border border-accent/20' 
-                          : 'bg-white/10 border border-white/20'
-                      }`}
-                      transition={{ type: 'spring', bounce: 0.2, duration: 0.6 }}
-                    />
-                  )}
-                  <span className={`relative z-10 ${
-                    currentPage === item.value
-                      ? isScrolled
-                        ? 'text-accent'
-                        : 'text-white'
-                      : isScrolled
-                      ? 'text-muted-foreground hover:text-primary'
-                      : 'text-white/80 hover:text-white'
-                  }`}>{item.label}</span>
-                </motion.button>
-              ))}
+            <div className="hidden lg:flex items-center gap-2">
+              <div className="flex items-center space-x-1">
+                {navItems.map((item) => (
+                  <motion.button
+                    key={item.value}
+                    onClick={() => onNavigate(item.value)}
+                    whileHover={{ y: -2 }}
+                    className="relative px-5 py-2 rounded-full transition-all duration-300"
+                  >
+                    {currentPage === item.value && (
+                      <motion.div
+                        layoutId="activePage"
+                        className={`absolute inset-0 rounded-full ${
+                          isScrolled 
+                            ? 'bg-accent/10 border border-accent/20' 
+                            : 'bg-white/10 border border-white/20'
+                        }`}
+                        transition={{ type: 'spring', bounce: 0.2, duration: 0.6 }}
+                      />
+                    )}
+                    <span className={`relative z-10 ${
+                      currentPage === item.value
+                        ? isScrolled
+                          ? 'text-accent'
+                          : 'text-white'
+                        : isScrolled
+                        ? 'text-muted-foreground hover:text-primary'
+                        : 'text-white/80 hover:text-white'
+                    }`}>{item.label}</span>
+                  </motion.button>
+                ))}
+              </div>
+              
+              {/* CTA Button */}
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => onNavigate('contact')}
+                className={`px-6 py-2.5 rounded-full transition-all duration-300 ${
+                  isScrolled
+                    ? 'bg-primary text-primary-foreground hover:bg-accent shadow-md'
+                    : 'bg-card/90 text-primary hover:bg-card shadow-lg'
+                }`}
+              >
+                Begin Your Story
+              </motion.button>
             </div>
-
-            {/* CTA Button */}
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => onNavigate('contact')}
-              className={`hidden lg:block px-6 py-2.5 rounded-full transition-all duration-300 ${
-                isScrolled
-                  ? 'bg-primary text-primary-foreground hover:bg-accent shadow-md'
-                  : 'bg-card/90 text-primary hover:bg-card shadow-lg'
-              }`}
-            >
-              Begin Your Story
-            </motion.button>
 
             {/* Mobile Menu Button */}
             <motion.button

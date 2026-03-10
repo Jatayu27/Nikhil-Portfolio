@@ -16,103 +16,63 @@ export function PageTransition({ isTransitioning }: PageTransitionProps) {
             animate={{ x: 0 }}
             exit={{ x: '-100%' }}
             transition={{
-              duration: 1.5,
-              ease: [0.76, 0, 0.24, 1],
+              duration: 1.8,
+              ease: [0.85, 0, 0.15, 1],
             }}
             className="absolute top-0 left-0 bottom-0 w-1/2 bg-gradient-to-r from-primary via-primary to-primary/95 shadow-2xl overflow-hidden"
           >
-            {/* Fabric Texture with Wave Effect */}
-            <div className="absolute inset-0 opacity-20">
-              {[...Array(30)].map((_, i) => (
+            {/* Luxurious Fabric Texture */}
+            <div className="absolute inset-0">
+              <div className="absolute inset-0 opacity-30 bg-gradient-to-b from-transparent via-primary-foreground/5 to-transparent" />
+              {[...Array(40)].map((_, i) => (
                 <motion.div
                   key={i}
                   initial={{ x: 0 }}
-                  animate={{ x: [0, -10, 10, 0] }}
+                  animate={{
+                    x: [0, -15, 15, 0],
+                    opacity: [0.2, 0.3, 0.2],
+                  }}
                   transition={{
-                    duration: 3,
-                    delay: i * 0.05,
+                    duration: 4,
+                    delay: i * 0.03,
                     repeat: Infinity,
                     ease: 'easeInOut',
                   }}
                   className="absolute top-0 bottom-0 w-px bg-primary-foreground"
-                  style={{ left: `${i * 3.33}%` }}
+                  style={{ left: `${i * 2.5}%` }}
                 />
               ))}
             </div>
 
-            {/* Ornamental Rope/Tassel Top */}
-            <motion.div
-              initial={{ y: -100, rotate: -45 }}
-              animate={{ y: 0, rotate: 0 }}
-              transition={{ duration: 1.2, ease: 'easeOut', delay: 0.3 }}
-              className="absolute top-0 right-0 w-32 h-32"
-            >
-              <motion.div
-                animate={{ rotate: [0, 5, -5, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-              >
-                <svg viewBox="0 0 100 100" className="w-full h-full text-accent opacity-60">
-                  <motion.circle
-                    cx="50"
-                    cy="20"
-                    r="8"
-                    fill="currentColor"
-                    animate={{ scale: [1, 1.2, 1] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                  />
-                  <motion.path
-                    d="M 50 20 Q 45 40, 50 60 Q 55 40, 50 20"
-                    fill="currentColor"
-                    opacity="0.8"
-                    animate={{ d: ['M 50 20 Q 45 40, 50 60 Q 55 40, 50 20', 'M 50 20 Q 48 40, 50 60 Q 52 40, 50 20'] }}
-                    transition={{ duration: 2, repeat: Infinity, repeatType: 'reverse' }}
-                  />
-                  {[...Array(8)].map((_, i) => (
-                    <motion.line
-                      key={i}
-                      x1="50"
-                      y1="60"
-                      x2={50 + (i - 4) * 3}
-                      y2={80 + Math.abs(i - 4) * 5}
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      opacity="0.6"
-                      animate={{ opacity: [0.4, 0.8, 0.4] }}
-                      transition={{ duration: 2, delay: i * 0.1, repeat: Infinity }}
-                    />
-                  ))}
-                </svg>
-              </motion.div>
-            </motion.div>
-
-            {/* Elegant Border with Animation */}
+            {/* Golden Ornamental Border */}
             <motion.div
               initial={{ scaleY: 0, opacity: 0 }}
               animate={{ scaleY: 1, opacity: 1 }}
-              transition={{ duration: 1, delay: 0.5 }}
-              className="absolute right-0 top-0 bottom-0 w-1 bg-gradient-to-b from-accent via-accent to-transparent"
+              transition={{ duration: 1.5, delay: 0.3 }}
+              className="absolute right-0 top-0 bottom-0 w-2"
             >
+              <div className="absolute inset-0 bg-gradient-to-b from-accent via-accent to-accent/50" />
               <motion.div
                 animate={{ y: ['0%', '100%'] }}
-                transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
-                className="w-full h-20 bg-gradient-to-b from-transparent via-primary-foreground/40 to-transparent"
+                transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
+                className="absolute inset-0 bg-gradient-to-b from-transparent via-primary-foreground/60 to-transparent h-40"
               />
             </motion.div>
 
-            {/* Floating Embellishments */}
-            {[...Array(8)].map((_, i) => (
+            {/* Cascading Particles */}
+            {[...Array(20)].map((_, i) => (
               <motion.div
-                key={i}
+                key={`particle-left-${i}`}
                 initial={{ opacity: 0, scale: 0, x: 0, y: 0 }}
                 animate={{
-                  opacity: [0, 0.6, 0],
-                  scale: [0, 1, 0],
+                  opacity: [0, 0.8, 0],
+                  scale: [0, 1.5, 0],
                   x: [0, Math.random() * 100 - 50],
                   y: [100, -100],
                 }}
                 transition={{
                   duration: 3 + Math.random() * 2,
-                  delay: Math.random() * 0.5,
+                  delay: Math.random() * 1,
                   repeat: Infinity,
                 }}
                 className="absolute"
@@ -122,85 +82,87 @@ export function PageTransition({ isTransitioning }: PageTransitionProps) {
                 }}
               >
                 {i % 3 === 0 ? (
-                  <Heart className="w-4 h-4 text-accent" />
+                  <Heart className="w-5 h-5 text-accent" fill="currentColor" />
                 ) : i % 3 === 1 ? (
-                  <Star className="w-3 h-3 text-primary-foreground" />
+                  <Star className="w-4 h-4 text-primary-foreground" fill="currentColor" />
                 ) : (
-                  <Sparkles className="w-4 h-4 text-accent" />
+                  <Sparkles className="w-5 h-5 text-accent" />
                 )}
               </motion.div>
             ))}
 
-            {/* Decorative Corner Top */}
+            {/* Elegant Corner Ornaments */}
             <motion.div
               initial={{ opacity: 0, scale: 0, rotate: 0 }}
-              animate={{ opacity: 0.7, scale: 1, rotate: 360 }}
-              transition={{ duration: 1.5, delay: 0.4, ease: 'easeOut' }}
-              className="absolute top-12 right-12"
+              animate={{ opacity: 1, scale: 1, rotate: 360 }}
+              transition={{ duration: 2, delay: 0.5, ease: 'easeOut' }}
+              className="absolute top-8 right-8"
             >
-              <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
-                <motion.path
-                  d="M0 0 L25 0 M0 0 L0 25"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  className="text-accent"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 1, delay: 0.6 }}
-                />
+              <svg width="80" height="80" viewBox="0 0 80 80" className="text-accent">
                 <motion.circle
-                  cx="30"
-                  cy="30"
-                  r="4"
+                  cx="40"
+                  cy="40"
+                  r="6"
                   fill="currentColor"
-                  className="text-accent"
-                  animate={{ scale: [1, 1.3, 1], opacity: [1, 0.5, 1] }}
-                  transition={{ duration: 2, repeat: Infinity }}
+                  animate={{ scale: [1, 1.4, 1], opacity: [1, 0.6, 1] }}
+                  transition={{ duration: 2.5, repeat: Infinity }}
                 />
                 {[0, 45, 90, 135, 180, 225, 270, 315].map((angle, i) => (
-                  <motion.line
-                    key={i}
-                    x1="30"
-                    y1="30"
-                    x2={30 + Math.cos((angle * Math.PI) / 180) * 12}
-                    y2={30 + Math.sin((angle * Math.PI) / 180) * 12}
-                    stroke="currentColor"
-                    strokeWidth="1"
-                    className="text-accent"
-                    opacity="0.5"
-                    animate={{ opacity: [0.3, 0.8, 0.3] }}
-                    transition={{ duration: 2, delay: i * 0.1, repeat: Infinity }}
-                  />
+                  <motion.g key={i}>
+                    <motion.line
+                      x1="40"
+                      y1="40"
+                      x2={40 + Math.cos((angle * Math.PI) / 180) * 20}
+                      y2={40 + Math.sin((angle * Math.PI) / 180) * 20}
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      opacity="0.6"
+                      animate={{ opacity: [0.4, 1, 0.4] }}
+                      transition={{ duration: 2, delay: i * 0.15, repeat: Infinity }}
+                    />
+                    <motion.circle
+                      cx={40 + Math.cos((angle * Math.PI) / 180) * 20}
+                      cy={40 + Math.sin((angle * Math.PI) / 180) * 20}
+                      r="3"
+                      fill="currentColor"
+                      opacity="0.8"
+                      animate={{ scale: [1, 1.5, 1] }}
+                      transition={{ duration: 2, delay: i * 0.15, repeat: Infinity }}
+                    />
+                  </motion.g>
                 ))}
               </svg>
             </motion.div>
 
-            {/* Decorative Corner Bottom */}
             <motion.div
               initial={{ opacity: 0, scale: 0, rotate: 0 }}
-              animate={{ opacity: 0.7, scale: 1, rotate: -360 }}
-              transition={{ duration: 1.5, delay: 0.5, ease: 'easeOut' }}
-              className="absolute bottom-12 right-12"
+              animate={{ opacity: 1, scale: 1, rotate: -360 }}
+              transition={{ duration: 2, delay: 0.6, ease: 'easeOut' }}
+              className="absolute bottom-8 right-8"
             >
-              <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
-                <motion.path
-                  d="M0 60 L25 60 M0 60 L0 35"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  className="text-accent"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 1, delay: 0.7 }}
-                />
+              <svg width="80" height="80" viewBox="0 0 80 80" className="text-accent">
                 <motion.circle
-                  cx="30"
-                  cy="30"
-                  r="4"
+                  cx="40"
+                  cy="40"
+                  r="6"
                   fill="currentColor"
-                  className="text-accent"
-                  animate={{ scale: [1, 1.3, 1], opacity: [1, 0.5, 1] }}
-                  transition={{ duration: 2, delay: 0.5, repeat: Infinity }}
+                  animate={{ scale: [1, 1.4, 1], opacity: [1, 0.6, 1] }}
+                  transition={{ duration: 2.5, delay: 0.5, repeat: Infinity }}
                 />
+                {[0, 60, 120, 180, 240, 300].map((angle, i) => (
+                  <motion.line
+                    key={i}
+                    x1="40"
+                    y1="40"
+                    x2={40 + Math.cos((angle * Math.PI) / 180) * 25}
+                    y2={40 + Math.sin((angle * Math.PI) / 180) * 25}
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    opacity="0.7"
+                    animate={{ opacity: [0.4, 1, 0.4] }}
+                    transition={{ duration: 2.5, delay: i * 0.2, repeat: Infinity }}
+                  />
+                ))}
               </svg>
             </motion.div>
           </motion.div>
@@ -211,103 +173,63 @@ export function PageTransition({ isTransitioning }: PageTransitionProps) {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{
-              duration: 1.5,
-              ease: [0.76, 0, 0.24, 1],
+              duration: 1.8,
+              ease: [0.85, 0, 0.15, 1],
             }}
             className="absolute top-0 right-0 bottom-0 w-1/2 bg-gradient-to-l from-primary via-primary to-primary/95 shadow-2xl overflow-hidden"
           >
-            {/* Fabric Texture with Wave Effect */}
-            <div className="absolute inset-0 opacity-20">
-              {[...Array(30)].map((_, i) => (
+            {/* Luxurious Fabric Texture */}
+            <div className="absolute inset-0">
+              <div className="absolute inset-0 opacity-30 bg-gradient-to-b from-transparent via-primary-foreground/5 to-transparent" />
+              {[...Array(40)].map((_, i) => (
                 <motion.div
                   key={i}
                   initial={{ x: 0 }}
-                  animate={{ x: [0, 10, -10, 0] }}
+                  animate={{
+                    x: [0, 15, -15, 0],
+                    opacity: [0.2, 0.3, 0.2],
+                  }}
                   transition={{
-                    duration: 3,
-                    delay: i * 0.05,
+                    duration: 4,
+                    delay: i * 0.03,
                     repeat: Infinity,
                     ease: 'easeInOut',
                   }}
                   className="absolute top-0 bottom-0 w-px bg-primary-foreground"
-                  style={{ left: `${i * 3.33}%` }}
+                  style={{ left: `${i * 2.5}%` }}
                 />
               ))}
             </div>
 
-            {/* Ornamental Rope/Tassel Top */}
-            <motion.div
-              initial={{ y: -100, rotate: 45 }}
-              animate={{ y: 0, rotate: 0 }}
-              transition={{ duration: 1.2, ease: 'easeOut', delay: 0.3 }}
-              className="absolute top-0 left-0 w-32 h-32"
-            >
-              <motion.div
-                animate={{ rotate: [0, -5, 5, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-              >
-                <svg viewBox="0 0 100 100" className="w-full h-full text-accent opacity-60">
-                  <motion.circle
-                    cx="50"
-                    cy="20"
-                    r="8"
-                    fill="currentColor"
-                    animate={{ scale: [1, 1.2, 1] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                  />
-                  <motion.path
-                    d="M 50 20 Q 45 40, 50 60 Q 55 40, 50 20"
-                    fill="currentColor"
-                    opacity="0.8"
-                    animate={{ d: ['M 50 20 Q 45 40, 50 60 Q 55 40, 50 20', 'M 50 20 Q 52 40, 50 60 Q 48 40, 50 20'] }}
-                    transition={{ duration: 2, repeat: Infinity, repeatType: 'reverse' }}
-                  />
-                  {[...Array(8)].map((_, i) => (
-                    <motion.line
-                      key={i}
-                      x1="50"
-                      y1="60"
-                      x2={50 + (i - 4) * 3}
-                      y2={80 + Math.abs(i - 4) * 5}
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      opacity="0.6"
-                      animate={{ opacity: [0.4, 0.8, 0.4] }}
-                      transition={{ duration: 2, delay: i * 0.1, repeat: Infinity }}
-                    />
-                  ))}
-                </svg>
-              </motion.div>
-            </motion.div>
-
-            {/* Elegant Border with Animation */}
+            {/* Golden Ornamental Border */}
             <motion.div
               initial={{ scaleY: 0, opacity: 0 }}
               animate={{ scaleY: 1, opacity: 1 }}
-              transition={{ duration: 1, delay: 0.5 }}
-              className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-accent via-accent to-transparent"
+              transition={{ duration: 1.5, delay: 0.3 }}
+              className="absolute left-0 top-0 bottom-0 w-2"
             >
+              <div className="absolute inset-0 bg-gradient-to-b from-accent via-accent to-accent/50" />
               <motion.div
                 animate={{ y: ['0%', '100%'] }}
-                transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
-                className="w-full h-20 bg-gradient-to-b from-transparent via-primary-foreground/40 to-transparent"
+                transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
+                className="absolute inset-0 bg-gradient-to-b from-transparent via-primary-foreground/60 to-transparent h-40"
               />
             </motion.div>
 
-            {/* Floating Embellishments */}
-            {[...Array(8)].map((_, i) => (
+            {/* Cascading Particles */}
+            {[...Array(20)].map((_, i) => (
               <motion.div
-                key={i}
+                key={`particle-right-${i}`}
                 initial={{ opacity: 0, scale: 0, x: 0, y: 0 }}
                 animate={{
-                  opacity: [0, 0.6, 0],
-                  scale: [0, 1, 0],
+                  opacity: [0, 0.8, 0],
+                  scale: [0, 1.5, 0],
                   x: [0, Math.random() * 100 - 50],
                   y: [100, -100],
                 }}
                 transition={{
                   duration: 3 + Math.random() * 2,
-                  delay: Math.random() * 0.5,
+                  delay: Math.random() * 1,
                   repeat: Infinity,
                 }}
                 className="absolute"
@@ -317,104 +239,106 @@ export function PageTransition({ isTransitioning }: PageTransitionProps) {
                 }}
               >
                 {i % 3 === 0 ? (
-                  <Heart className="w-4 h-4 text-accent" />
+                  <Heart className="w-5 h-5 text-accent" fill="currentColor" />
                 ) : i % 3 === 1 ? (
-                  <Star className="w-3 h-3 text-primary-foreground" />
+                  <Star className="w-4 h-4 text-primary-foreground" fill="currentColor" />
                 ) : (
-                  <Sparkles className="w-4 h-4 text-accent" />
+                  <Sparkles className="w-5 h-5 text-accent" />
                 )}
               </motion.div>
             ))}
 
-            {/* Decorative Corner Top */}
+            {/* Elegant Corner Ornaments */}
             <motion.div
               initial={{ opacity: 0, scale: 0, rotate: 0 }}
-              animate={{ opacity: 0.7, scale: 1, rotate: -360 }}
-              transition={{ duration: 1.5, delay: 0.4, ease: 'easeOut' }}
-              className="absolute top-12 left-12"
+              animate={{ opacity: 1, scale: 1, rotate: -360 }}
+              transition={{ duration: 2, delay: 0.5, ease: 'easeOut' }}
+              className="absolute top-8 left-8"
             >
-              <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
-                <motion.path
-                  d="M60 0 L35 0 M60 0 L60 25"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  className="text-accent"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 1, delay: 0.6 }}
-                />
+              <svg width="80" height="80" viewBox="0 0 80 80" className="text-accent">
                 <motion.circle
-                  cx="30"
-                  cy="30"
-                  r="4"
+                  cx="40"
+                  cy="40"
+                  r="6"
                   fill="currentColor"
-                  className="text-accent"
-                  animate={{ scale: [1, 1.3, 1], opacity: [1, 0.5, 1] }}
-                  transition={{ duration: 2, repeat: Infinity }}
+                  animate={{ scale: [1, 1.4, 1], opacity: [1, 0.6, 1] }}
+                  transition={{ duration: 2.5, repeat: Infinity }}
                 />
                 {[0, 45, 90, 135, 180, 225, 270, 315].map((angle, i) => (
-                  <motion.line
-                    key={i}
-                    x1="30"
-                    y1="30"
-                    x2={30 + Math.cos((angle * Math.PI) / 180) * 12}
-                    y2={30 + Math.sin((angle * Math.PI) / 180) * 12}
-                    stroke="currentColor"
-                    strokeWidth="1"
-                    className="text-accent"
-                    opacity="0.5"
-                    animate={{ opacity: [0.3, 0.8, 0.3] }}
-                    transition={{ duration: 2, delay: i * 0.1, repeat: Infinity }}
-                  />
+                  <motion.g key={i}>
+                    <motion.line
+                      x1="40"
+                      y1="40"
+                      x2={40 + Math.cos((angle * Math.PI) / 180) * 20}
+                      y2={40 + Math.sin((angle * Math.PI) / 180) * 20}
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      opacity="0.6"
+                      animate={{ opacity: [0.4, 1, 0.4] }}
+                      transition={{ duration: 2, delay: i * 0.15, repeat: Infinity }}
+                    />
+                    <motion.circle
+                      cx={40 + Math.cos((angle * Math.PI) / 180) * 20}
+                      cy={40 + Math.sin((angle * Math.PI) / 180) * 20}
+                      r="3"
+                      fill="currentColor"
+                      opacity="0.8"
+                      animate={{ scale: [1, 1.5, 1] }}
+                      transition={{ duration: 2, delay: i * 0.15, repeat: Infinity }}
+                    />
+                  </motion.g>
                 ))}
               </svg>
             </motion.div>
 
-            {/* Decorative Corner Bottom */}
             <motion.div
               initial={{ opacity: 0, scale: 0, rotate: 0 }}
-              animate={{ opacity: 0.7, scale: 1, rotate: 360 }}
-              transition={{ duration: 1.5, delay: 0.5, ease: 'easeOut' }}
-              className="absolute bottom-12 left-12"
+              animate={{ opacity: 1, scale: 1, rotate: 360 }}
+              transition={{ duration: 2, delay: 0.6, ease: 'easeOut' }}
+              className="absolute bottom-8 left-8"
             >
-              <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
-                <motion.path
-                  d="M60 60 L35 60 M60 60 L60 35"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  className="text-accent"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 1, delay: 0.7 }}
-                />
+              <svg width="80" height="80" viewBox="0 0 80 80" className="text-accent">
                 <motion.circle
-                  cx="30"
-                  cy="30"
-                  r="4"
+                  cx="40"
+                  cy="40"
+                  r="6"
                   fill="currentColor"
-                  className="text-accent"
-                  animate={{ scale: [1, 1.3, 1], opacity: [1, 0.5, 1] }}
-                  transition={{ duration: 2, delay: 0.5, repeat: Infinity }}
+                  animate={{ scale: [1, 1.4, 1], opacity: [1, 0.6, 1] }}
+                  transition={{ duration: 2.5, delay: 0.5, repeat: Infinity }}
                 />
+                {[0, 60, 120, 180, 240, 300].map((angle, i) => (
+                  <motion.line
+                    key={i}
+                    x1="40"
+                    y1="40"
+                    x2={40 + Math.cos((angle * Math.PI) / 180) * 25}
+                    y2={40 + Math.sin((angle * Math.PI) / 180) * 25}
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    opacity="0.7"
+                    animate={{ opacity: [0.4, 1, 0.4] }}
+                    transition={{ duration: 2.5, delay: i * 0.2, repeat: Infinity }}
+                  />
+                ))}
               </svg>
             </motion.div>
           </motion.div>
 
-          {/* Center Logo/Animation */}
+          {/* Center Spectacular Animation */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
             <motion.div
               initial={{ opacity: 0, scale: 0.3, rotate: -180 }}
               animate={{ opacity: 1, scale: 1, rotate: 0 }}
               exit={{ opacity: 0, scale: 0.3, rotate: 180 }}
-              transition={{ duration: 1, delay: 0.3 }}
+              transition={{ duration: 1.2, delay: 0.4 }}
               className="text-center relative"
             >
-              {/* Orbiting Elements */}
+              {/* Majestic Orbiting Elements */}
               {[0, 120, 240].map((angle, i) => (
                 <motion.div
                   key={i}
                   animate={{ rotate: 360 }}
-                  transition={{ duration: 8, repeat: Infinity, ease: 'linear', delay: i * 0.3 }}
+                  transition={{ duration: 10, repeat: Infinity, ease: 'linear', delay: i * 0.4 }}
                   className="absolute inset-0"
                   style={{ transformOrigin: 'center' }}
                 >
@@ -423,98 +347,95 @@ export function PageTransition({ isTransitioning }: PageTransitionProps) {
                     style={{
                       left: '50%',
                       top: '50%',
-                      transform: `translate(-50%, -50%) rotate(${angle}deg) translateY(-60px)`,
+                      transform: `translate(-50%, -50%) rotate(${angle}deg) translateY(-80px)`,
                     }}
                   >
                     <motion.div
-                      animate={{ scale: [1, 1.3, 1], rotate: [-360, 0] }}
-                      transition={{ duration: 3, repeat: Infinity }}
+                      animate={{ scale: [1, 1.5, 1], rotate: [-360, 0] }}
+                      transition={{ duration: 4, repeat: Infinity }}
                     >
-                      <Star className="w-6 h-6 text-accent" fill="currentColor" />
+                      <Star className="w-8 h-8 text-accent" fill="currentColor" />
                     </motion.div>
                   </div>
                 </motion.div>
               ))}
 
-              {/* Main Icon */}
+              {/* Main Centerpiece */}
               <motion.div
                 animate={{
-                  rotate: [0, 10, -10, 0],
-                  scale: [1, 1.1, 1],
+                  rotate: [0, 15, -15, 0],
+                  scale: [1, 1.15, 1],
                 }}
-                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                className="inline-block mb-6 relative z-10"
+                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+                className="inline-block mb-8 relative z-10"
               >
-                <Sparkles className="w-20 h-20 text-accent" />
+                <Sparkles className="w-28 h-28 text-accent" />
                 
-                {/* Glow Effect */}
                 <motion.div
-                  animate={{ scale: [1, 1.5, 1], opacity: [0.5, 0, 0.5] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                  className="absolute inset-0 blur-xl bg-accent rounded-full"
+                  animate={{ scale: [1, 2, 1], opacity: [0.6, 0, 0.6] }}
+                  transition={{ duration: 2.5, repeat: Infinity }}
+                  className="absolute inset-0 blur-2xl bg-accent rounded-full"
                 />
               </motion.div>
 
-              {/* Animated Lines */}
-              <div className="relative">
+              {/* Elegant Dividers */}
+              <div className="relative mb-8">
                 <motion.div
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: 1 }}
-                  transition={{ duration: 0.8, delay: 0.6 }}
-                  className="h-px w-48 bg-gradient-to-r from-transparent via-accent to-transparent mx-auto mb-6"
+                  transition={{ duration: 1, delay: 0.7 }}
+                  className="h-px w-64 bg-gradient-to-r from-transparent via-accent to-transparent mx-auto"
                 />
                 
-                {/* Pulsing Dots */}
-                <div className="flex justify-center gap-2 mb-6">
+                <div className="flex justify-center gap-3 my-6">
                   {[0, 1, 2].map((i) => (
                     <motion.div
                       key={i}
-                      animate={{ scale: [1, 1.5, 1], opacity: [0.3, 1, 0.3] }}
-                      transition={{ duration: 1.5, delay: i * 0.2, repeat: Infinity }}
-                      className="w-2 h-2 rounded-full bg-accent"
+                      animate={{ scale: [1, 1.8, 1], opacity: [0.4, 1, 0.4] }}
+                      transition={{ duration: 2, delay: i * 0.3, repeat: Infinity }}
+                      className="w-3 h-3 rounded-full bg-accent"
                     />
                   ))}
                 </div>
               </div>
 
-              {/* Text */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.6, delay: 0.8 }}
+                transition={{ duration: 0.7, delay: 1 }}
               >
-                <p className="text-primary-foreground script-font text-2xl mb-2">
-                  Loading
+                <p className="text-primary-foreground script-font text-4xl mb-3">
+                  Crafting Your Vision
                 </p>
                 <motion.p
-                  animate={{ opacity: [0.5, 1, 0.5] }}
-                  transition={{ duration: 1.5, repeat: Infinity }}
-                  className="text-primary-foreground/60 text-sm tracking-widest uppercase"
+                  animate={{ opacity: [0.6, 1, 0.6] }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                  className="text-primary-foreground/80 tracking-[0.3em] uppercase text-sm"
                 >
-                  Please wait...
+                  Please Wait
                 </motion.p>
               </motion.div>
             </motion.div>
           </div>
 
-          {/* Light Rays from Center */}
-          {[...Array(12)].map((_, i) => (
+          {/* Radiant Light Beams */}
+          {[...Array(16)].map((_, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, scaleX: 0 }}
-              animate={{ opacity: [0, 0.15, 0], scaleX: [0, 1, 0] }}
+              animate={{ opacity: [0, 0.2, 0], scaleX: [0, 1, 0] }}
               transition={{
-                duration: 2,
-                delay: 0.5 + i * 0.1,
+                duration: 2.5,
+                delay: 0.6 + i * 0.12,
                 repeat: Infinity,
-                repeatDelay: 1,
+                repeatDelay: 1.5,
               }}
               className="absolute top-1/2 left-1/2 h-px bg-gradient-to-r from-transparent via-accent to-transparent"
               style={{
-                width: '50vw',
+                width: '55vw',
                 transformOrigin: 'left center',
-                transform: `rotate(${i * 30}deg)`,
+                transform: `rotate(${i * 22.5}deg)`,
               }}
             />
           ))}
